@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin VLAPON</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #fff6f8;
+      font-family: 'Poppins', sans-serif;
+      color: #444;
+      margin: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ffcade, #ffdbe6);
+      padding: 25px;
+      text-align: center;
+      border-bottom: 4px solid #f7b6c2;
+    }
+
+    header h1 {
+      color: #a13e61;
+      font-size: 1.8em;
+      margin: 0;
+    }
+
+    header p {
+      margin-top: 5px;
+      color: #555;
+    }
+
+    main {
+      padding: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      border: 1px solid #f7b6c2;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #ffdbe6;
+      color: #a13e61;
+      font-weight: bold;
+    }
+
+    tr:hover {
+      background-color: #fff0f4;
+    }
+
+    select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #f7b6c2;
+      font-family: 'Poppins', sans-serif;
+      color: #a13e61;
+      font-weight: 500;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    select:hover {
+      background-color: #fff0f4;
+    }
+
+    .btn-action {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 2px;
+      transition: 0.2s ease;
+    }
+
+    .btn-danger {
+      background-color: #f594ad;
+    }
+
+    .btn-danger:hover {
+      background-color: #e8788d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #777;
+      font-size: 0.9em;
+      margin-top: 40px;
+      border-top: 3px solid #f7b6c2;
+      background: #ffdbe6;
+    }
+
+    /* 🎯 Status warna tracking */
+    .status-track {
+      font-size: 0.9em;
+      padding: 5px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      color: white;
+      font-weight: 600;
+    }
+
+    .Pesanan\ Diterima { background-color: #a3c4f3; }
+    .Sedang\ Dibuat { background-color: #f4c542; }
+    .Dikirim { background-color: #5dbb63; }
+    .Selesai { background-color: #9b5de5; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🧑‍💼 Dashboard Admin VLAPON</h1>
+    <p>Kelola & lacak pesanan pelanggan seperti Shopee 🍰</p>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Telepon</th>
+          <th>Metode</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="order-body">
+        <tr><td colspan="7">⏳ Memuat data...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>© 2025 VLAPON Admin | Rasa Tradisional, Sentuhan Modern 🌸</footer>
+
+  <script>
+    const tableBody = document.getElementById("order-body");
+    let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+    // Render tabel pesanan
+    function renderOrders() {
+      if (orders.length === 0) {
+        tableBody.innerHTML = "<tr><td colspan='7'>Belum ada pesanan 🥺</td></tr>";
+        return;
+      }
+      tableBody.innerHTML = "";
+
+      orders.forEach((order, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${order.name}</td>
+          <td>${order.email}</td>
+          <td>${order.phone}</td>
+          <td>${order.method}</td>
+          <td>Rp ${Number(order.total).toLocaleString("id-ID")}</td>
+          <td>
+            <span class="status-track ${order.status}">${order.status || "Pesanan Diterima"}</span><br>
+            <select onchange="updateStatus(${index}, this.value)">
+              <option ${order.status === "Pesanan Diterima" ? "selected" : ""}>Pesanan Diterima</option>
+              <option ${order.status === "Sedang Dibuat" ? "selected" : ""}>Sedang Dibuat</option>
+              <option ${order.status === "Dikirim" ? "selected" : ""}>Dikirim</option>
+              <option ${order.status === "Selesai" ? "selected" : ""}>Selesai</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn-action btn-danger" onclick="deleteOrder(${index})">🗑 Hapus</button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    // Update status pesanan
+    window.updateStatus = (index, newStatus) => {
+      orders[index].status = newStatus;
+      localStorage.setItem("orders", JSON.stringify(orders));
+      alert(`Status pesanan ${orders[index].name} diperbarui ke "${newStatus}" ✅`);
+      renderOrders();
+    };
+
+    // Hapus pesanan
+    window.deleteOrder = (index) => {
+      if (confirm("Yakin ingin menghapus pesanan ini?")) {
+        orders.splice(index, 1);
+        localStorage.setItem("orders", JSON.stringify(orders));
+        renderOrders();
+      }
+    };
+
+    renderOrders();
+  </script>
+</body>
+</html>

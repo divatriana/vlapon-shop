@@ -1,0 +1,160 @@
+/* 🌸 Global Style */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff8f9;
+  color: #444;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #ffdbe6;
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 3px solid #f7b6c2;
+}
+
+header h1 {
+  margin: 0;
+  color: #a13e61;
+  font-size: 1.8rem;
+}
+
+header p {
+  margin-top: 5px;
+  font-weight: 500;
+  color: #a13e61;
+}
+
+/* 🌷 Button Styles */
+.btn-cart, .btn-primary, .btn-back {
+  display: inline-block;
+  background-color: #f7b6c2;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 10px 5px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cart:hover, .btn-primary:hover, .btn-back:hover {
+  background-color: #f594ad;
+  transform: translateY(-2px);
+}
+
+/* 🧁 Produk Grid */
+.produk-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 30px 15px;
+}
+
+.produk-card {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 250px;
+  padding: 15px;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.produk-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.produk-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.harga {
+  display: block;
+  font-weight: 600;
+  color: #a13e61;
+  margin: 5px 0 10px;
+}
+
+/* 🛒 Cart Table */
+.cart-container {
+  padding: 20px;
+}
+
+.cart-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cart-container th, .cart-container td {
+  border: 1px solid #f7b6c2;
+  padding: 12px;
+  text-align: center;
+}
+
+.cart-container th {
+  background-color: #ffdbe6;
+  color: #a13e61;
+}
+
+.cart-container tr:hover {
+  background-color: #fff0f4;
+}
+
+.total {
+  text-align: right;
+  font-weight: bold;
+  color: #a13e61;
+  margin-top: 10px;
+}
+
+/* 💳 Checkout Section */
+.checkout-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 25px;
+  width: 90%;
+  max-width: 420px;
+}
+
+input, select {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid #f7b6c2;
+  border-radius: 8px;
+  font-size: 1em;
+}
+
+/* 💌 Thanks Page */
+.thanks {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+footer {
+  background-color: #ffdbe6;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9em;
+  color: #555;
+  border-top: 3px solid #f7b6c2;
+}

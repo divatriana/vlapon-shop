@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLAPON – Kue Tradisional Modern</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f9;
+      color: #444;
+    }
+
+    /* 🌸 HEADER */
+    header {
+      text-align: center;
+      background: linear-gradient(180deg, #ffe6ec, #fff8f9);
+      padding: 40px 20px;
+      border-bottom: 3px solid #f7b6c2;
+    }
+    header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      color: #a13e61;
+      font-size: 2.5em;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    header p {
+      color: #6b2c45;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+    .nav-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background-color: #f7b6c2;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: #f594ad;
+    }
+
+    /* 🍰 KELEBIHAN PRODUK */
+    .features {
+      background: #fff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .features h2 {
+      color: #a13e61;
+      font-size: 1.8em;
+      margin-bottom: 30px;
+    }
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .feature-card {
+      background-color: #fff0f4;
+      border-radius: 15px;
+      padding: 25px 20px;
+      width: 230px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-card span {
+      font-size: 2em;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 {
+      color: #a13e61;
+      margin: 5px 0;
+    }
+    .feature-card p {
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* 🧁 PRODUK */
+    .produk-section {
+      padding: 40px 5%;
+      text-align: center;
+    }
+    .produk-section h2 {
+      color: #a13e61;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+    .produk-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+    .produk-card {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 20px;
+      width: 260px;
+    }
+    .produk-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    .produk-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    .produk-card h3 {
+      color: #a13e61;
+      font-size: 1.2em;
+      margin-bottom: 8px;
+    }
+    .produk-card p {
+      font-size: 0.95em;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .harga {
+      font-weight: bold;
+      color: #a13e61;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .add-cart {
+      background-color: #f7b6c2;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .add-cart:hover {
+      background-color: #f594ad;
+    }
+
+    /* 🚚 TRACKING BOX */
+    .tracking {
+      background-color: #fff0f4;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 3px solid #ffdbe6;
+    }
+    .tracking h2 {
+      color: #a13e61;
+      margin-bottom: 15px;
+    }
+    .tracking p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #ffdbe6;
+      color: #6b2c45;
+      padding: 15px 10px;
+      font-size: 0.9em;
+      border-top: 3px solid #f7b6c2;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2em; }
+      .produk-container { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .produk-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌸 HEADER -->
+  <header>
+    <img src="logo.jpg" alt="Logo VLAPON">
+    <h1>VLAPON</h1>
+    <p>Kue Tradisional Rasa Kekinian 🍰</p>
+    <div class="nav-btns">
+      <a href="cart.html" class="btn">🛒 Keranjang</a>
+      <a href="tracking.html" class="btn">🚚 Lacak Pesanan</a>
+      <a href="login.html" class="btn">👩‍💼 Admin</a>
+    </div>
+  </header>
+
+  <!-- 🍰 KELEBIHAN PRODUK -->
+  <section class="features">
+    <h2>Kenapa Pilih VLAPON?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span>🍞</span>
+        <h3>Selalu Segar</h3>
+        <p>Dibuat setiap hari menggunakan bahan pilihan terbaik.</p>
+      </div>
+      <div class="feature-card">
+        <span>💖</span>
+        <h3>Rasa Autentik</h3>
+        <p>Perpaduan resep tradisional dengan sentuhan modern.</p>
+      </div>
+      <div class="feature-card">
+        <span>🚀</span>
+        <h3>Pengiriman Cepat</h3>
+        <p>Kue sampai dengan aman dan tetap lembut.</p>
+      </div>
+      <div class="feature-card">
+        <span>🌿</span>
+        <h3>Kemasan Aman</h3>
+        <p>Kemasan higienis dan ramah lingkungan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧁 PRODUK -->
+  <section class="produk-section">
+    <h2>Lihat Produk Kami</h2>
+    <div class="produk-container">
+      <div class="produk-card">
+        <img src="coklat.png" alt="Klepon Isi Cokelat">
+        <h3>Klepon Isi Selai Cokelat</h3>
+        <p>Klepon kenyal berisi selai cokelat lumer. Manisnya pas 💕</p>
+        <span class="harga">Rp 5.000</span>
+        <button class="add-cart" data-name="Klepon Vla Cokelat" data-price="5000">Tambah ke Keranjang</button>
+      </div>
+
+      <div class="produk-card">
+        <img src="stroberi.png" alt="Klepon Isi Stroberi">
+        <h3>Klepon Isi Selai Stroberi</h3>
+        <p>Kenyal, manis, dan lembut dengan aroma stroberi segar 🍓</p>
+        <span class="harga">Rp 5.000</span>
+        <button class="add-cart" data-name="Klepon Stroberi" data-price="5000">Tambah ke Keranjang</button>
+      </div>
+
+      <div class="produk-card">
+        <img src="bluberi.png" alt="Klepon Isi Bluberi">
+        <h3>Klepon Isi Selai Bluberi</h3>
+        <p>Rasa manis alami bluberi lumer di mulut 💜</p>
+        <span class="harga">Rp 5.000</span>
+        <button class="add-cart" data-name="Klepon Bluberi" data-price="5000">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🚚 TRACKING -->
+  <section class="tracking">
+    <h2>Lacak Pesananmu Sekarang!</h2>
+    <p>Masukkan data checkout untuk melihat status pesananmu 🍰</p>
+    <a href="tracking.html" class="btn">🔍 Cek Status Pesanan</a>
+  </section>
+
+  <!-- 🌸 FOOTER -->
+  <footer>
+    <p>© 2025 VLAPON | Cita Rasa Nusantara dalam Gaya Modern 🌸</p>
+  </footer>
+
+  <!-- 🛒 SCRIPT -->
+  <script>
+    document.querySelectorAll(".add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.name;
+        const price = parseInt(button.dataset.price);
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const item = cart.find(i => i.name === name);
+        if (item) {
+          item.qty += 1;
+        } else {
+          cart.push({ name, price, qty: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(`${name} berhasil ditambahkan ke keranjang 🛒`);
+      });
+    });
+  </script>
+</body>
+</html>

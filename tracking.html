@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Pesanan | VLAPON</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f9;
+      color: #444;
+      text-align: center;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      color: #a13e61;
+    }
+    .tracking-box {
+      background: #fff;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .step {
+      text-align: left;
+      margin: 10px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .step::before {
+      content: "•";
+      color: #a13e61;
+      position: absolute;
+      left: 0;
+      font-size: 1.5em;
+    }
+    .active {
+      color: #a13e61;
+      font-weight: 600;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background-color: #f7b6c2;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    a:hover {
+      background-color: #f594ad;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚚 Lacak Pesananmu</h1>
+  <div class="tracking-box" id="tracking"></div>
+  <a href="index.html">Kembali ke Beranda</a>
+
+  <script>
+    const lastOrder = JSON.parse(localStorage.getItem("lastOrder") || "null");
+    const allOrders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+    if (!lastOrder) {
+      document.getElementById("tracking").innerHTML = "<p>Belum ada pesanan yang bisa dilacak 😅</p>";
+    } else {
+      const latest = allOrders.find(o => o.email === lastOrder.email && o.date === lastOrder.date);
+      const status = latest ? latest.status : "Pesanan Diterima";
+
+      const steps = ["Pesanan Diterima", "Sedang Dibuat", "Dikirim", "Selesai"];
+      const html = steps.map(step =>
+        `<div class="step ${step === status ? "active" : ""}">${step}</div>`
+      ).join("");
+
+      document.getElementById("tracking").innerHTML = `
+        <p><b>Nama:</b> ${lastOrder.name}</p>
+        <p><b>Total:</b> Rp ${Number(lastOrder.total).toLocaleString("id-ID")}</p>
+        <hr>
+        ${html}
+      `;
+    }
+  </script>
+</body>
+</html>

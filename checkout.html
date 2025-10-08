@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | VLAPON</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f9;
+      color: #444;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #a13e61;
+    }
+
+    form {
+      background: #fff;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #f7b6c2;
+    }
+
+    button {
+      background-color: #f7b6c2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #f594ad;
+    }
+
+    .success {
+      background: #e4f5e9;
+      color: #228b22;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .btn-track {
+      display: inline-block;
+      margin-top: 10px;
+      background: #a13e61;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💳 Checkout VLAPON</h1>
+  <p>Isi data berikut untuk menyelesaikan pesananmu</p>
+
+  <form id="checkoutForm">
+    <label>Nama Lengkap</label>
+    <input type="text" id="name" required>
+
+    <label>Email</label>
+    <input type="email" id="email" required>
+
+    <label>Nomor Telepon</label>
+    <input type="text" id="phone" required>
+
+    <label>Metode Pembayaran</label>
+    <select id="method" required>
+      <option value="COD">COD (Bayar di Tempat)</option>
+      <option value="Transfer">Transfer Bank (BCA - 123456789 a/n VLAPON)</option>
+      <option value="QRIS">QRIS (Scan untuk bayar)</option>
+    </select>
+
+    <div id="payment-info" style="margin-top:10px;font-size:0.9em;color:#a13e61;"></div>
+
+    <button type="submit">Selesaikan Pembayaran</button>
+  </form>
+
+  <div id="success-message" class="success" style="display:none;">
+    Pembayaran berhasil! 🎉<br>
+    Pesananmu sedang diproses 🍰<br>
+    <a href="tracking.html" class="btn-track">Lacak Pesanan</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("checkoutForm");
+    const successMessage = document.getElementById("success-message");
+    const paymentInfo = document.getElementById("payment-info");
+
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+    // tampilkan info metode pembayaran
+    document.getElementById("method").addEventListener("change", (e) => {
+      if (e.target.value === "Transfer") {
+        paymentInfo.innerHTML = "💳 Silakan transfer ke <b>BCA - 123456789 a/n VLAPON</b>";
+      } else if (e.target.value === "QRIS") {
+        paymentInfo.innerHTML = "📱 Scan QRIS berikut untuk bayar:<br><img src='qris.png' alt='QRIS' width='150'>";
+      } else {
+        paymentInfo.innerHTML = "";
+      }
+    });
+
+    // simpan pesanan
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const newOrder = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        method: form.method.value,
+        total,
+        status: "Pesanan Diterima",
+        date: new Date().toLocaleString("id-ID")
+      };
+
+      let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+      orders.push(newOrder);
+      localStorage.setItem("orders", JSON.stringify(orders));
+      localStorage.setItem("lastOrder", JSON.stringify(newOrder));
+
+      localStorage.removeItem("cart"); // kosongkan keranjang
+
+      form.reset();
+      successMessage.style.display = "block";
+    });
+  </script>
+</body>
+</html>
